@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog | Amenj Spa & Salon – Wellness Tips & Spa Guides</title>
+  <meta name="description" content="Read wellness tips, skincare guides and spa insights from Amenj Spa & Salon – Dehradun's premier luxury spa. Expert advice on massage, aromatherapy and beauty." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.amenjspa.in/blog.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Blog | Amenj Spa & Salon" />
+  <meta property="og:description" content="Wellness tips, skincare guides and spa insights from Dehradun's premier luxury spa." />
+  <meta property="og:url" content="https://www.amenjspa.in/blog.html" />
+  <meta property="og:image" content="https://www.amenjspa.in/img/hero-bg.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    .blog-page-hero {
+      background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      padding: calc(var(--header-h) + 5rem) 0 4rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .blog-page-hero::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse, rgba(201,168,76,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+    .breadcrumb a { color: var(--gold); }
+    .blog-page-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 3rem;
+      padding: 4rem 0;
+    }
+    .blog-article {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 2.5rem;
+      transition: box-shadow var(--transition);
+    }
+    .blog-article:hover { box-shadow: 0 10px 40px var(--shadow); }
+    .blog-article-img {
+      height: 300px;
+      overflow: hidden;
+    }
+    .blog-article-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .blog-article:hover .blog-article-img img { transform: scale(1.04); }
+    .blog-article-body { padding: 2.5rem; }
+    .blog-article-meta { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .blog-tag {
+      background: rgba(201,168,76,0.1);
+      color: var(--gold);
+      border: 1px solid var(--border-strong);
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-xl);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .blog-article-body h2 {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      font-weight: 400;
+      line-height: 1.3;
+      margin-bottom: 1rem;
+    }
+    .blog-article-body p { color: var(--text-secondary); line-height: 1.75; margin-bottom: 1rem; }
+    .blog-article-body h3 { font-size: 1.1rem; font-weight: 600; margin: 1.5rem 0 0.5rem; color: var(--gold); }
+    .blog-article-body ul { margin: 0 0 1rem 1.25rem; list-style: disc; color: var(--text-secondary); }
+    .blog-article-body ul li { margin-bottom: 0.4rem; line-height: 1.6; font-size: 0.92rem; }
+    .blog-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 3rem 0;
+    }
+    /* Sidebar */
+    .blog-sidebar { position: sticky; top: calc(var(--header-h) + 2rem); }
+    .sidebar-widget {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+    }
+    .sidebar-widget h4 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      margin-bottom: 1.25rem;
+      color: var(--gold);
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .sidebar-list li { font-size: 0.85rem; color: var(--text-secondary); }
+    .sidebar-list li a { color: var(--text-secondary); display: flex; gap: 0.5rem; align-items: flex-start; }
+    .sidebar-list li a:hover { color: var(--gold); }
+    .sidebar-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .sidebar-tag {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-xl);
+      font-size: 0.75rem;
+      transition: all var(--transition);
+    }
+    .sidebar-tag:hover { border-color: var(--gold); color: var(--gold); }
+    .sidebar-cta {
+      background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.05));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      text-align: center;
+    }
+    .sidebar-cta .cta-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+    .sidebar-cta h4 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .sidebar-cta p { font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 1.25rem; }
+    @media (max-width: 900px) {
+      .blog-page-grid { grid-template-columns: 1fr; }
+      .blog-sidebar { position: static; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Amenj Spa & Salon Blog",
+    "url": "https://www.amenjspa.in/blog.html",
+    "description": "Wellness tips, skincare guides and spa insights from Amenj Spa & Salon, Dehradun.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Amenj Spa & Salon",
+      "url": "https://www.amenjspa.in/"
+    }
+  }
+  </script>
+</head>
+<body class="dark-mode" data-theme="dark">
+
+  <!-- Preloader -->
+  <div id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="lotus-ring"></div>
+      <span class="preloader-text">AMENJ</span>
+    </div>
+  </div>
+
+  <!-- Cursor -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader" role="banner">
+    <nav class="nav-container" aria-label="Main navigation">
+      <a href="index.html#home" class="nav-logo" aria-label="Amenj Spa & Salon - Home">
+        <span class="logo-icon">🌿</span>
+        <div class="logo-text">
+          <span class="logo-main">AMENJ</span>
+          <span class="logo-sub">SPA &amp; SALON</span>
+        </div>
+      </a>
+      <ul class="nav-links" role="list" id="navLinks">
+        <li><a href="index.html#home" class="nav-link">Home</a></li>
+        <li><a href="index.html#about" class="nav-link">About</a></li>
+        <li><a href="index.html#services" class="nav-link">Services</a></li>
+        <li><a href="index.html#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="index.html#pricing" class="nav-link">Pricing</a></li>
+        <li><a href="index.html#testimonials" class="nav-link">Reviews</a></li>
+        <li><a href="blog.html" class="nav-link active" aria-current="page">Blog</a></li>
+        <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <span class="theme-icon sun" aria-hidden="true">☀️</span>
+          <span class="theme-icon moon" aria-hidden="true">🌙</span>
+        </button>
+        <a href="https://api.whatsapp.com/send?phone=918273658385" class="btn btn-primary nav-book-btn" target="_blank" rel="noopener noreferrer">Book Now</a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Blog Hero -->
+  <div class="blog-page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Blog</span>
+      </nav>
+      <div class="section-label">Wellness Insights</div>
+      <h1 class="section-title" style="margin-bottom:0.75rem">Our <em>Blog</em></h1>
+      <p style="color:var(--text-secondary);max-width:520px;margin:0 auto;">Expert tips, holistic wellness guides and spa insights from our experienced therapists.</p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main>
+    <div class="container">
+      <div class="blog-page-grid">
+
+        <!-- Articles -->
+        <div>
+
+          <!-- Article 1 -->
+          <article class="blog-article" id="massage-benefits">
+            <div class="blog-article-img">
+              <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?q=80&w=800&auto=format&fit=crop" alt="Massage therapy room – relaxing environment" width="800" height="300" loading="lazy" />
+            </div>
+            <div class="blog-article-body">
+              <div class="blog-article-meta">
+                <span class="blog-tag">Wellness</span>
+                <time datetime="2025-07-15" style="font-size:0.78rem;color:var(--text-muted)">July 15, 2025</time>
+                <span style="font-size:0.78rem;color:var(--text-muted)">• 5 min read</span>
+              </div>
+              <h2>5 Incredible Benefits of Regular Massage Therapy</h2>
+              <p>Massage therapy has been practiced for thousands of years across cultures worldwide, and for good reason. Beyond the immediate feeling of relaxation, regular massage sessions deliver profound benefits for your physical and mental health.</p>
+              <h3>1. Reduces Muscle Tension & Pain</h3>
+              <p>Whether you spend long hours at a desk or are physically active, muscle tension accumulates over time. Deep tissue and Swedish massages target specific muscle groups to release knots and improve blood flow, providing lasting pain relief.</p>
+              <h3>2. Lowers Stress & Anxiety</h3>
+              <p>Massage stimulates the release of serotonin and dopamine while reducing cortisol levels — the body's primary stress hormone. Clients regularly report feeling significantly calmer and more centred after sessions.</p>
+              <h3>3. Improves Sleep Quality</h3>
+              <p>The deep relaxation induced by massage directly influences sleep-regulating hormones. Many of our clients report deeper, more restful sleep after regular treatments — especially those suffering from insomnia or disrupted sleep patterns.</p>
+              <h3>4. Boosts Immune Function</h3>
+              <p>Studies have shown that massage increases the activity of natural killer cells — the body's first line of defense against illness. Regular sessions help maintain a stronger, more resilient immune system.</p>
+              <h3>5. Enhances Posture</h3>
+              <p>By releasing tension in supporting muscles and improving joint mobility, massage therapy gradually corrects postural imbalances caused by prolonged sitting or repetitive movements.</p>
+              <p><strong>At Amenj Spa, our certified therapists craft every session to your specific needs.</strong> Whether you prefer a gentle Swedish relaxation or a targeted deep tissue treatment, we have the perfect modality for you.</p>
+            </div>
+          </article>
+
+          <hr class="blog-divider" />
+
+          <!-- Article 2 -->
+          <article class="blog-article" id="skincare-routine">
+            <div class="blog-article-img">
+              <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=800&auto=format&fit=crop" alt="Luxury facial skincare treatment" width="800" height="300" loading="lazy" />
+            </div>
+            <div class="blog-article-body">
+              <div class="blog-article-meta">
+                <span class="blog-tag">Skincare</span>
+                <time datetime="2025-07-01" style="font-size:0.78rem;color:var(--text-muted)">July 1, 2025</time>
+                <span style="font-size:0.78rem;color:var(--text-muted)">• 4 min read</span>
+              </div>
+              <h2>The Ultimate Pre-Monsoon Skincare Routine</h2>
+              <p>As the monsoon season arrives in Dehradun — bringing with it lush greenery and much-needed relief from the summer heat — your skin faces new challenges: excess humidity, increased sebum production, and a higher risk of breakouts.</p>
+              <h3>Cleanse Twice Daily</h3>
+              <p>Switch to a gentle, foaming cleanser that removes dirt and oil without stripping your skin's natural barrier. Dehradun's pre-monsoon humidity makes thorough cleansing even more crucial.</p>
+              <h3>Exfoliate Weekly</h3>
+              <p>Use a mild chemical exfoliant (AHA or BHA) once or twice a week to prevent clogged pores. Our in-spa body scrubs use natural sea-salt and sugar blends that leave your skin radiant without irritation.</p>
+              <h3>Lightweight Moisturiser</h3>
+              <p>Swap heavy creams for gel-based or water-based moisturisers that hydrate without feeling greasy in humid weather. Look for ingredients like hyaluronic acid and niacinamide.</p>
+              <h3>SPF is Non-Negotiable</h3>
+              <p>Even on cloudy monsoon days, UV rays penetrate clouds. Apply a broad-spectrum SPF 50 every morning and reapply every 2–3 hours if outdoors.</p>
+              <h3>Professional Facial Every 4–6 Weeks</h3>
+              <p>A monthly facial at Amenj Spa ensures deep-pore cleansing, targeted treatment for seasonal skin concerns, and professional exfoliation that no home routine can replicate. Book your pre-monsoon facial today!</p>
+            </div>
+          </article>
+
+          <hr class="blog-divider" />
+
+          <!-- Article 3 -->
+          <article class="blog-article" id="aromatherapy-guide">
+            <div class="blog-article-img">
+              <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=800&auto=format&fit=crop" alt="Aromatherapy essential oils and natural ingredients" width="800" height="300" loading="lazy" />
+            </div>
+            <div class="blog-article-body">
+              <div class="blog-article-meta">
+                <span class="blog-tag">Spa Guide</span>
+                <time datetime="2025-06-20" style="font-size:0.78rem;color:var(--text-muted)">June 20, 2025</time>
+                <span style="font-size:0.78rem;color:var(--text-muted)">• 6 min read</span>
+              </div>
+              <h2>Aromatherapy: A Beginner's Guide to Essential Oils</h2>
+              <p>Aromatherapy harnesses the healing power of plant-derived essential oils to promote physical and emotional wellbeing. At Amenj Spa, we incorporate therapeutic-grade essential oils into many of our treatments — here's what you need to know.</p>
+              <h3>What Are Essential Oils?</h3>
+              <p>Essential oils are concentrated plant extracts that capture the "essence" of a plant's fragrance and beneficial properties. They're obtained through distillation or cold pressing of flowers, bark, leaves, or fruit.</p>
+              <h3>Popular Oils & Their Benefits</h3>
+              <ul>
+                <li><strong>Lavender:</strong> Calming, promotes sleep, reduces anxiety and tension headaches.</li>
+                <li><strong>Eucalyptus:</strong> Respiratory support, mental clarity, muscle recovery.</li>
+                <li><strong>Peppermint:</strong> Energising, relieves headaches, improves focus and digestion.</li>
+                <li><strong>Rose:</strong> Skin hydration, emotional balance, uplifting and romantic.</li>
+                <li><strong>Frankincense:</strong> Anti-inflammatory, anti-aging skin benefits, deepens meditation.</li>
+                <li><strong>Sweet Orange:</strong> Mood-lifting, stress relief, energising and refreshing.</li>
+              </ul>
+              <h3>How We Use Them at Amenj Spa</h3>
+              <p>Our aromatherapy massage integrates carefully selected essential oil blends into carrier oils, applied through therapeutic massage techniques. The oils penetrate your skin while their aromatic molecules are inhaled, creating a dual pathway of healing — both physiological and emotional.</p>
+              <h3>Safety & Precautions</h3>
+              <p>Always consult your therapist if you are pregnant, have allergies, or are on medication before an aromatherapy session. At Amenj Spa, we conduct a thorough consultation to ensure the right blend for your unique needs.</p>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="blog-sidebar" aria-label="Blog sidebar">
+          <div class="sidebar-widget">
+            <h4>Book a Treatment</h4>
+            <div class="sidebar-cta">
+              <div class="cta-icon">🌿</div>
+              <h4>Ready to Relax?</h4>
+              <p>Book your session at Amenj Spa today. Available daily 10 AM – 10 PM.</p>
+              <a href="https://api.whatsapp.com/send?phone=918273658385&text=Hello%20Amenj%20Spa%2C%20I%20would%20like%20to%20book%20an%20appointment." 
+                 class="btn btn-primary btn-full" target="_blank" rel="noopener noreferrer">Book via WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="sidebar-widget">
+            <h4>Recent Posts</h4>
+            <ul class="sidebar-list">
+              <li>→ <a href="#massage-benefits">5 Benefits of Regular Massage Therapy</a></li>
+              <li>→ <a href="#skincare-routine">Pre-Monsoon Skincare Routine</a></li>
+              <li>→ <a href="#aromatherapy-guide">Aromatherapy: Beginner's Guide</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-widget">
+            <h4>Topics</h4>
+            <div class="sidebar-tags">
+              <a href="#" class="sidebar-tag">Wellness</a>
+              <a href="#" class="sidebar-tag">Skincare</a>
+              <a href="#" class="sidebar-tag">Massage</a>
+              <a href="#" class="sidebar-tag">Aromatherapy</a>
+              <a href="#" class="sidebar-tag">Body Scrub</a>
+              <a href="#" class="sidebar-tag">Facial</a>
+              <a href="#" class="sidebar-tag">Hair Care</a>
+              <a href="#" class="sidebar-tag">Stress Relief</a>
+              <a href="#" class="sidebar-tag">Self-Care</a>
+            </div>
+          </div>
+
+          <div class="sidebar-widget">
+            <h4>Contact Us</h4>
+            <ul class="sidebar-list">
+              <li>📍 3rd Floor, Bhartiya Tower,<br>Niranjanpur, Dehradun</li>
+              <li>📞 <a href="tel:+918273658385">+91 82736 58385</a></li>
+              <li>🕐 Daily: 10 AM – 10 PM</li>
+            </ul>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-glow" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:2rem;">
+        <p>© <span id="footerYear">2025</span> Amenj Spa & Salon. All rights reserved. |
+          <a href="index.html">Home</a> |
+          <a href="sitemap.xml">Sitemap</a>
+        </p>
+        <p class="footer-made">Crafted with ❤️ for wellness &amp; beauty</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <a href="https://api.whatsapp.com/send?phone=918273658385" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
